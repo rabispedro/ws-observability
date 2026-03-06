@@ -1,0 +1,21 @@
+services:
+  telemetry:
+    image: prom/prometheus
+    extra_hosts:
+      - "hostgator:host-gateway"
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yaml:/etc/prometheus/prometheus.yml
+    networks:
+      - localnet
+
+  monitoring:
+    image: grafana/grafana
+    ports:
+      - "3000:3000"
+    networks:
+      - localnet
+
+networks:
+  localnet:

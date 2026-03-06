@@ -1,0 +1,18 @@
+spring:
+    application:
+        name: Testing
+
+management:
+    prometheus:
+        metrics:
+            tags:
+                application: Testing
+            export:
+                pushgateway:
+                    job: spring-actuator
+                enabled: true
+    endpoints:
+        web:
+            exposure:
+                include:
+                    - "*"
